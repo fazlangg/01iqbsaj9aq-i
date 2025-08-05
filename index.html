@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ransomware FAZLAN</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: black;
+      color: red;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    h1 {
+      color: #ff1a1a;
+      font-size: 36px;
+      margin: 50px 0 20px;
+      text-shadow: 0 0 15px red;
+    }
+    p {
+      font-size: 18px;
+      color: #ff4444;
+      margin: 20px 0;
+    }
+    input[type="text"],
+    input[type="password"] {
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      width: 80%;
+      max-width: 300px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 12px 30px;
+      background-color: #00ccff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0099cc;
+    }
+    #green-box, #disematkan {
+      position: fixed;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      text-align: left;
+      padding: 20px;
+    }
+    #green-box {
+      bottom: 0;
+      height: 50%;
+      background: limegreen;
+      color: white;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      transition: opacity 1s ease-out;
+    }
+    #disematkan {
+      bottom: 40px;
+      text-align: center;
+      background-color: #333;
+      border-radius: 6px;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      color: #ccc;
+    }
+    #timer {
+      font-size: 36px;
+      margin-top: 20px;
+      font-weight: bold;
+      color: red;
+      text-shadow: 0 0 10px red;
+    }
+    #pesan-pin {
+      margin-top: 10px;
+      font-weight: bold;
+      height: 24px;
+    }
+    .screen {
+      display: none;
+    }
+    .active {
+      display: block;
+    }
+    #hasilNama {
+      color: cyan;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Form Nama -->
+  <div id="screenNama" class="screen active">
+    <h1>Selamat Datang</h1>
+    <p>Masukkan nama kamu dulu sebelum lanjut:</p>
+    <input type="text" id="namaInput" placeholder="Nama kamu">
+    <br>
+    <button onclick="lanjutKePrank()">LANJUT</button>
+  </div>
+
+  <!-- Konten Ransomware -->
+  <div id="screenPrank" class="screen">
+    <div id="green-box">
+      <b>Aplikasi disematkan</b><br><br>
+      • Aplikasi akan terus ditampilkan<br>
+      • Geser ke atas dan tahan agar sematan lepas<br>
+      • Data pribadi mungkin dapat diakses<br>
+      • Aplikasi yang disematkan mungkin dapat membuka aplikasi lain
+    </div>
+
+    <div id="disematkan">Aplikasi disematkan</div>
+
+    <h1>Ransomware FAZLAN🥱🥱☠️</h1>
+    <div id="hasilNama"></div>
+    <p><strong>PERANGKAT ANDA TELAH DIENKRIPSI!!</strong><br>
+    Semua file, foto, dan kontak Anda terkunci.<br>
+    Untuk membuka, masukkan PIN yang benar atau hubungi developer.</p>
+
+    <div id="timer">05:00</div>
+
+    <input type="password" id="pinInput" placeholder="Masukkan PIN">
+    <br>
+    <button onclick="cekPIN()">UNLOCK</button>
+
+    <div id="pesan-pin"></div>
+  </div>
+
+  <script>
+    let totalTime = 300;
+    let pinSudahDimasukkan = false;
+
+    function updateTimer() {
+      const menit = String(Math.floor(totalTime / 60)).padStart(2, '0');
+      const detik = String(totalTime % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = `${menit}:${detik}`;
+      if (totalTime > 0) {
+        totalTime--;
+        setTimeout(updateTimer, 1000);
+      } else {
+        document.getElementById('timer').textContent = "WAKTU HABIS!";
+      }
+    }
+
+    function lanjutKePrank() {
+      const nama = document.getElementById('namaInput').value.trim();
+      if (nama === '') {
+        alert('Nama harus diisi dulu!');
+        return;
+      }
+
+      const waktu = new Date().toLocaleString();
+      localStorage.setItem("userNama", nama);
+      localStorage.setItem("waktuMasuk", waktu);
+
+      document.getElementById('hasilNama').innerHTML = `<span style="color:red;font-weight:bold;">mau aja kerjain fazlan🤣☠️</span>`;
+
+      document.getElementById('screenNama').classList.remove('active');
+      document.getElementById('screenPrank').classList.add('active');
+
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen();
+      }
+
+      setTimeout(() => {
+        document.getElementById('green-box').style.opacity = '0';
+        setTimeout(() => {
+          document.getElementById('green-box').style.display = 'none';
+          document.getElementById('disematkan').style.opacity = '1';
+          setTimeout(() => {
+            document.getElementById('disematkan').style.opacity = '0';
+            setTimeout(() => {
+              document.getElementById('disematkan').style.display = 'none';
+            }, 1000);
+          }, 2000);
+        }, 1000);
+      }, 2000);
+
+      updateTimer();
+    }
+
+    function cekPIN() {
+      const pin = document.getElementById('pinInput').value.trim();
+      const pesan = document.getElementById('pesan-pin');
+
+      const namaUser = localStorage.getItem("userNama") || "Tanpa Nama";
+      const waktuMasuk = localStorage.getItem("waktuMasuk") || "-";
+      let status = "";
+
+      if (pin === '') {
+        status = "PIN kosong";
+        simpanDataPrank(namaUser, status, waktuMasuk);
+        bukaHalamanFaz();
+        return;
+      }
+
+      if (pin === 'faz') {
+        status = "PIN Benar";
+        simpanDataPrank(namaUser, status, waktuMasuk);
+        pinSudahDimasukkan = true;
+        pesan.innerHTML = '<span style="color:lime">✔️ PIN benar, kamu selamat... atau tidak? 😎</span>';
+
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        }
+
+        setTimeout(() => {
+          alert("Lu aman bree... Tapi ini cuma ilusi 😈");
+          document.body.innerHTML = "<h1 style='color:lime;font-family:sans-serif;text-align:center;padding-top:50px;'>Selesai, prank berhasil!</h1>";
+        }, 1000);
+      } else {
+        status = "PIN Salah";
+        simpanDataPrank(namaUser, status, waktuMasuk);
+        pinSudahDimasukkan = true;
+        pesan.innerHTML = '<span style="color:orange">❌ PIN salah, hubungi Fazlan WA: 083185083047</span>';
+      }
+    }
+
+    function simpanDataPrank(nama, status, waktu) {
+      let data = JSON.parse(localStorage.getItem("dataPrankFazlan") || "[]");
+      data.push({ nama, status, waktu });
+      localStorage.setItem("dataPrankFazlan", JSON.stringify(data));
+    }
+
+    function bukaHalamanFaz() {
+      const win = window.open('', '_blank');
+      win.document.write(`
+        <body style="background:black;color:white;text-align:center;padding-top:50px;font-family:sans-serif">
+          <h1>Web ini dibuat oleh Raja Fazlan</h1>
+          <p>dengan nomor WA: <b>6283849440830</b></p>
+        </body>
+      `);
+    }
+
+    window.addEventListener('beforeunload', function () {
+      if (!pinSudahDimasukkan) bukaHalamanFaz();
+    });
+
+    window.addEventListener('unload', function () {
+      if (!pinSudahDimasukkan) bukaHalamanFaz();
+    });
+  </script>
+</body>
+</html>/html>
